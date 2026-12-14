@@ -26,7 +26,7 @@ footer{text-align:center;padding:20px;color:#8f829e;font-size:12px}
 </style>
 </head>
 <body>
-<header><h1>✨ AI MOTION STUDIO</h1><p>إنشاء فيديوهات حقيقية من النصوص والصور</p><span class="badge">Agnes Video 2.5 Flash · 720P</span></header>
+<header><h1>✨ AI MOTION STUDIO</h1><p>إنشاء فيديوهات حقيقية من النصوص والصور</p><span class="badge">LTX 2.3 · تجربة مجانية محدودة</span></header>
 <main>
 <section class="card">
 <h2>📝 تحويل النص إلى فيديو</h2>
@@ -36,7 +36,7 @@ footer{text-align:center;padding:20px;color:#8f829e;font-size:12px}
 <div><label for="style">النمط</label><select id="style"><option value="">بدون إضافة نمط</option><option>واقعي سينمائي</option><option>أنمي</option><option>كرتوني ثلاثي الأبعاد</option><option>خيال علمي</option><option>تصوير إعلاني فاخر</option></select></div>
 <div><label for="ratio">أبعاد الفيديو</label><select id="ratio"><option value="9:16">عمودي 9:16</option><option value="16:9">أفقي 16:9</option><option value="1:1">مربع 1:1</option><option value="4:3">4:3</option><option value="3:4">3:4</option></select></div>
 </div>
-<label for="seconds">المدة</label><select id="seconds"><option value="5">5 ثوانٍ</option><option value="8">8 ثوانٍ</option><option value="10">10 ثوانٍ</option><option value="12">12 ثانية</option></select>
+<label for="seconds">المدة</label><select id="seconds"><option value="5">5 ثوانٍ</option><option value="10">10 ثوانٍ</option></select>
 <button id="textBtn" onclick="generate('text')">🚀 إنشاء فيديو من النص</button>
 </section>
 
@@ -48,7 +48,7 @@ footer{text-align:center;padding:20px;color:#8f829e;font-size:12px}
 <textarea id="motion" maxlength="1200" placeholder="مثال: حركة طبيعية وناعمة، التفات بسيط نحو الكاميرا، حركة شعر خفيفة، والكاميرا تقترب ببطء..."></textarea>
 <div class="grid">
 <div><label for="imgRatio">أبعاد الفيديو</label><select id="imgRatio"><option value="9:16">عمودي 9:16</option><option value="16:9">أفقي 16:9</option><option value="1:1">مربع 1:1</option><option value="4:3">4:3</option><option value="3:4">3:4</option></select></div>
-<div><label for="imgSeconds">المدة</label><select id="imgSeconds"><option value="5">5 ثوانٍ</option><option value="8">8 ثوانٍ</option><option value="10">10 ثوانٍ</option><option value="12">12 ثانية</option></select></div>
+<div><label for="imgSeconds">المدة</label><select id="imgSeconds"><option value="5">5 ثوانٍ</option><option value="10">10 ثوانٍ</option></select></div>
 </div>
 <button id="imageBtn" onclick="generate('image')">🎬 تحريك الصورة وإنشاء فيديو</button>
 <p class="hint">ارفع فقط الصور التي تملك حق استخدامها أو لديك إذن من أصحابها.</p>
@@ -63,8 +63,8 @@ footer{text-align:center;padding:20px;color:#8f829e;font-size:12px}
 
 <section class="card">
 <h2>ℹ️ ملاحظات</h2>
-<p class="hint">التوليد يتم عبر Agnes API ويتطلب مفتاحاً محفوظاً كـ Secret باسم AGNES_API_KEY على الخادم. قد تكون هناك حدود استخدام أو ازدحام أو رسوم حسب حالة حساب الخدمة؛ لا توجد ضمانة بتوفر توليد مجاني غير محدود.</p>
-<p class="hint">لا تدخل مفتاح API في هذه الصفحة. إذا سبق أن شاركت مفتاحاً في محادثة أو نشرته، ألغِه وأنشئ مفتاحاً جديداً.</p>
+<p class="hint">التوليد يتم عبر Everypixel Labs باستخدام نموذج LTX 2.3. التجربة المنشورة تمنح 10 ثوانٍ مجانية لمرة واحدة بعد تفعيلها، ولا تتطلب بطاقة بنكية. بعد نفاد التجربة قد تصبح الطلبات مدفوعة؛ لا تضف رصيداً ولا تفعّل الدفع التلقائي إذا أردت البقاء دون دفع.</p>
+<p class="hint">لا تدخل مفتاح API في هذه الصفحة. احفظ Client ID وClient Secret في Cloudflare Runtime Secrets فقط، ولا تضعهما في الصفحة أو GitHub.</p>
 </section>
 </main>
 <footer>AI MOTION STUDIO · Cloudflare Workers</footer>
@@ -97,15 +97,15 @@ async function generate(kind){
   const res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const data=await readJsonResponse(res);
   if(!res.ok) throw new Error(data.error||'تعذر إنشاء طلب الفيديو.');
-  if(!data.video_id) throw new Error('لم يرجع المحرك video_id. '+JSON.stringify(data));
+  if(!data.task_id) throw new Error('لم يرجع المحرك task_id. '+JSON.stringify(data));
   setStatus('تم إرسال الطلب بنجاح.\nرقم المهمة: '+data.video_id+'\nجارٍ انتظار الفيديو...');
   poll(data.video_id,data.model||'agnes-video-2.5-flash');
  }catch(e){setStatus('حدث خطأ: '+e.message);btn.disabled=false}
 }
-async function poll(id,model){
+async function poll(id){
  clearTimeout(pollTimer);
  try{
-  const res=await fetch('/api/status?video_id='+encodeURIComponent(id)+'&model='+encodeURIComponent(model));
+  const res=await fetch('/api/status?task_id='+encodeURIComponent(id));
   const d=await readJsonResponse(res);
   if(!res.ok) throw new Error(d.error||'فشل التحقق من حالة الفيديو.');
   const status=d.status||'unknown';
@@ -117,7 +117,7 @@ async function poll(id,model){
    $('textBtn').disabled=false; $('imageBtn').disabled=false; return;
   }
   if(status==='failed'){throw new Error(d.error||'فشل توليد الفيديو.')}
-  pollTimer=setTimeout(()=>poll(id,model),7000);
+  pollTimer=setTimeout(()=>poll(id),7000);
  }catch(e){setStatus('تعذر متابعة المهمة: '+e.message);$('textBtn').disabled=false;$('imageBtn').disabled=false}
 }
 </script>
