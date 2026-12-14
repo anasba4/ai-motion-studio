@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d20">
+<title>AI Motion Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0a16;--panel:#19152a;--line:#393052;--pink:#c16cff;--text:#f7f2ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#24143d,var(--bg) 48%);color:var(--text);font-family:system-ui,Arial,sans-serif}
+header{text-align:center;padding:28px 14px 20px;background:linear-gradient(120deg,#5b20a5aa,#17112dcc);border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:27px;letter-spacing:.5px}header p{margin:8px 0 0;color:#d6c8e8}
+main{max-width:760px;margin:auto;padding:16px}.card{background:#19152aee;border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 15px;box-shadow:0 12px 35px #0003}
+h2{font-size:18px;color:#dfaaff;margin:0 0 14px}label{display:block;margin:12px 0 6px;color:#e6d9f4;font-size:14px}
+textarea,select,input[type=file]{width:100%;border:1px solid #57436f;border-radius:11px;background:#100d1d;color:white;padding:12px;font:inherit}
+textarea{min-height:115px;resize:vertical}input[type=file]{padding:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:12px;padding:14px 16px;width:100%;font-weight:700;font-size:15px;color:white;background:linear-gradient(100deg,#a43fe4,#6732b8);margin-top:14px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.secondary{background:#342b49}
+small,.hint{color:#b9abc9;line-height:1.7}.status{padding:12px;border-radius:10px;background:#100d1d;margin-top:12px;white-space:pre-wrap;word-break:break-word;color:#e7d6fa}
+video{width:100%;max-height:520px;background:#050509;border-radius:12px;margin-top:12px}
+a.download{display:block;text-align:center;background:#2a673f;color:white;padding:13px;border-radius:11px;margin-top:10px;text-decoration:none;font-weight:700}
+.badge{display:inline-block;border:1px solid #72518c;border-radius:99px;padding:4px 9px;color:#dfbaff;font-size:12px}
+footer{text-align:center;padding:20px;color:#8f829e;font-size:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}main{padding:11px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header><h1>✨ AI MOTION STUDIO</h1><p>إنشاء فيديوهات حقيقية من النصوص والصور</p><span class="badge">Agnes Video 2.5 Flash · 720P</span></header>
+<main>
+<section class="card">
+<h2>📝 تحويل النص إلى فيديو</h2>
+<label for="prompt">وصف الفيديو</label>
+<textarea id="prompt" maxlength="1800" placeholder="مثال: لقطة سينمائية لمدينة مستقبلية ليلاً، أضواء نيون وانعكاسات مطر وحركة كاميرا بطيئة..."></textarea>
+<div class="grid">
+<div><label for="style">النمط</label><select id="style"><option value="">بدون إضافة نمط</option><option>واقعي سينمائي</option><option>أنمي</option><option>كرتوني ثلاثي الأبعاد</option><option>خيال علمي</option><option>تصوير إعلاني فاخر</option></select></div>
+<div><label for="ratio">أبعاد الفيديو</label><select id="ratio"><option value="9:16">عمودي 9:16</option><option value="16:9">أفقي 16:9</option><option value="1:1">مربع 1:1</option><option value="4:3">4:3</option><option value="3:4">3:4</option></select></div>
+</div>
+<label for="seconds">المدة</label><select id="seconds"><option value="5">5 ثوانٍ</option><option value="8">8 ثوانٍ</option><option value="10">10 ثوانٍ</option><option value="12">12 ثانية</option></select>
+<button id="textBtn" onclick="generate('text')">🚀 إنشاء فيديو من النص</button>
+</section>
+
+<section class="card">
+<h2>🖼️ تحويل صورة إلى فيديو</h2>
+<label for="image">اختر صورة (JPG أو PNG أو WebP، حتى 8MB)</label>
+<input id="image" type="file" accept="image/jpeg,image/png,image/webp">
+<label for="motion">صف الحركة المطلوبة</label>
+<textarea id="motion" maxlength="1200" placeholder="مثال: حركة طبيعية وناعمة، التفات بسيط نحو الكاميرا، حركة شعر خفيفة، والكاميرا تقترب ببطء..."></textarea>
+<div class="grid">
+<div><label for="imgRatio">أبعاد الفيديو</label><select id="imgRatio"><option value="9:16">عمودي 9:16</option><option value="16:9">أفقي 16:9</option><option value="1:1">مربع 1:1</option><option value="4:3">4:3</option><option value="3:4">3:4</option></select></div>
+<div><label for="imgSeconds">المدة</label><select id="imgSeconds"><option value="5">5 ثوانٍ</option><option value="8">8 ثوانٍ</option><option value="10">10 ثوانٍ</option><option value="12">12 ثانية</option></select></div>
+</div>
+<button id="imageBtn" onclick="generate('image')">🎬 تحريك الصورة وإنشاء فيديو</button>
+<p class="hint">ارفع فقط الصور التي تملك حق استخدامها أو لديك إذن من أصحابها.</p>
+</section>
+
+<section class="card">
+<h2>📽️ نتيجة التوليد</h2>
+<div id="status" class="status" aria-live="polite">لم يبدأ أي توليد بعد.</div>
+<video id="resultVideo" controls playsinline hidden></video>
+<a id="download" class="download" hidden target="_blank" rel="noopener">⬇️ فتح / تنزيل الفيديو</a>
+</section>
+
+<section class="card">
+<h2>ℹ️ ملاحظات</h2>
+<p class="hint">التوليد يتم عبر Agnes API ويتطلب مفتاحاً محفوظاً كـ Secret باسم AGNES_API_KEY على الخادم. قد تكون هناك حدود استخدام أو ازدحام أو رسوم حسب حالة حساب الخدمة؛ لا توجد ضمانة بتوفر توليد مجاني غير محدود.</p>
+<p class="hint">لا تدخل مفتاح API في هذه الصفحة. إذا سبق أن شاركت مفتاحاً في محادثة أو نشرته، ألغِه وأنشئ مفتاحاً جديداً.</p>
+</section>
+</main>
+<footer>AI MOTION STUDIO · يعمل عبر Cloudflare Pages Functions</footer>
+<script>
+const $=id=>document.getElementById(id);
+let pollTimer=null;
+function setStatus(s){$('status').textContent=s}
+function fileToDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+async function generate(kind){
+ const btn=$(kind==='text'?'textBtn':'imageBtn'); btn.disabled=true;
+ $('resultVideo').hidden=true; $('download').hidden=true; setStatus('جارٍ إرسال طلب التوليد...');
+ try{
+  let prompt,body={};
+  if(kind==='text'){
+   prompt=$('prompt').value.trim();
+   const style=$('style').value;
+   if(style) prompt += '\nVisual style: '+style+'.';
+   body={prompt,seconds:$('seconds').value,aspect_ratio:$('ratio').value,mode:'text'};
+  }else{
+   const f=$('image').files[0];
+   if(!f) throw new Error('اختر صورة أولاً.');
+   if(f.size>8*1024*1024) throw new Error('حجم الصورة أكبر من 8MB. اختر صورة أصغر.');
+   if(!['image/jpeg','image/png','image/webp'].includes(f.type)) throw new Error('صيغة الصورة غير مدعومة. استخدم JPG أو PNG أو WebP.');
+   prompt=$('motion').value.trim()||'Animate the image with natural, smooth, cinematic motion while preserving the subject and composition.';
+   body={prompt,seconds:$('imgSeconds').value,aspect_ratio:$('imgRatio').value,mode:'img2video',first_frame:await fileToDataURL(f)};
+  }
+  if(!prompt) throw new Error('اكتب وصف الفيديو أولاً.');
+  body.prompt=prompt;
+  const res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const data=await res.json();
+  if(!res.ok) throw new Error(data.error||'تعذر إنشاء طلب الفيديو.');
+  if(!data.video_id) throw new Error('لم يرجع المحرك video_id. '+JSON.stringify(data));
+  setStatus('تم إرسال الطلب بنجاح.\nرقم المهمة: '+data.video_id+'\nجارٍ انتظار الفيديو...');
+  poll(data.video_id,data.model||'agnes-video-2.5-flash');
+ }catch(e){setStatus('حدث خطأ: '+e.message);btn.disabled=false}
+}
+async function poll(id,model){
+ clearTimeout(pollTimer);
+ try{
+  const res=await fetch('/api/status?video_id='+encodeURIComponent(id)+'&model='+encodeURIComponent(model));
+  const d=await res.json();
+  if(!res.ok) throw new Error(d.error||'فشل التحقق من حالة الفيديو.');
+  const status=d.status||'unknown';
+  setStatus('حالة التوليد: '+status+'\nالتقدم: '+(d.progress??'—')+'%'+(d.error?'\n'+d.error:''));
+  if(status==='completed'&&d.url){
+   $('resultVideo').src=d.url; $('resultVideo').hidden=false;
+   $('download').href=d.url; $('download').hidden=false;
+   setStatus('اكتمل الفيديو بنجاح! يمكنك مشاهدته أو فتح رابط التنزيل.');
+   $('textBtn').disabled=false; $('imageBtn').disabled=false; return;
+  }
+  if(status==='failed'){throw new Error(d.error||'فشل توليد الفيديو.')}
+  pollTimer=setTimeout(()=>poll(id,model),7000);
+ }catch(e){setStatus('تعذر متابعة المهمة: '+e.message);$('textBtn').disabled=false;$('imageBtn').disabled=false}
+}
+</script>
+</body></html>
