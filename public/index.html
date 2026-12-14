@@ -98,8 +98,8 @@ async function generate(kind){
   const data=await readJsonResponse(res);
   if(!res.ok) throw new Error(data.error||'تعذر إنشاء طلب الفيديو.');
   if(!data.task_id) throw new Error('لم يرجع المحرك task_id. '+JSON.stringify(data));
-  setStatus('تم إرسال الطلب بنجاح.\nرقم المهمة: '+data.video_id+'\nجارٍ انتظار الفيديو...');
-  poll(data.video_id,data.model||'agnes-video-2.5-flash');
+  setStatus('تم إرسال الطلب بنجاح.\nرقم المهمة: '+data.task_id+'\nجارٍ انتظار الفيديو...');
+  poll(data.task_id);
  }catch(e){setStatus('حدث خطأ: '+e.message);btn.disabled=false}
 }
 async function poll(id){
