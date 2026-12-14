@@ -1,6 +1,11 @@
 export async function onRequestPost({ request, env }) {
+  let stage = "start";
   try {
-    if (!env.AGNES_API_KEY) return json({ error: "لم يتم إعداد Secret باسم AGNES_API_KEY في Cloudflare." }, 500);
+    if (!env.AGNES_API_KEY) {
+      console.error("[AI MOTION STUDIO] Missing runtime secret AGNES_API_KEY");
+      return json({ error: "لم يتم إعداد Secret باسم AGNES_API_KEY في إعدادات تشغيل Worker." }, 500);
+    }
+    stage = "read_request";
     const body = await request.json();
     const prompt = String(body.prompt || "").trim();
     if (!prompt || prompt.length > 3000) return json({ error: "الوصف مطلوب ويجب ألا يتجاوز 3000 حرف." }, 400);
@@ -33,6 +38,7 @@ export async function onRequestPost({ request, env }) {
       payload.first_frame = frame;
     }
 
+    stage = "agnes_request";
     const upstream = await fetch("https://apihub.agnes-ai.com/v1/videos", {
       method: "POST",
       headers: {
@@ -41,13 +47,22 @@ export async function onRequestPost({ request, env }) {
       },
       body: JSON.stringify(payload)
     });
-    const data = await upstream.json().catch(() => ({}));
+    stage = "agnes_response";
+    const responseText = await upstream.text();
+    let data = {};
+    try { data = responseText ? JSON.parse(responseText) : {}; }
+    catch { data = { raw_response: responseText.slice(0, 1500) }; }
     if (!upstream.ok) {
       return json({ error: data.error?.message || data.message || `Agnes API أعاد الحالة ${upstream.status}`, details: data }, upstream.status);
     }
     return json(data, 200);
   } catch (err) {
-    return json({ error: err.message || "خطأ داخلي." }, 500);
+    console.error("[AI MOTION STUDIO] Generate failed", {
+      stage,
+      name: err?.name || "Error",
+      message: err?.message || String(err)
+    });
+    return json({ error: `فشل التوليد في مرحلة ${stage}: ${err.message || "خطأ داخلي"}` }, 500);
   }
 }
 function json(data, status=200) {
