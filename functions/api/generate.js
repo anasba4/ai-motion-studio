@@ -1,8 +1,8 @@
 export async function onRequestPost({ request, env }) {
   let stage = "start";
   try {
-    if (!env.EVERYPixel_CLIENT_ID || !env.EVERYPixel_CLIENT_SECRET) {
-      return json({ error: "أضف Runtime Secrets باسم EVERYPixel_CLIENT_ID وEVERYPixel_CLIENT_SECRET في Cloudflare بعد تفعيل التجربة المجانية." }, 500);
+    if (!env.EVERYPIXEL_CLIENT_ID || !env.EVERYPIXEL_CLIENT_SECRET) {
+      return json({ error: "أضف Runtime Secrets باسم EVERYPIXEL_CLIENT_ID وEVERYPIXEL_CLIENT_SECRET في Cloudflare بعد تفعيل التجربة المجانية." }, 500);
     }
 
     stage = "read_request";
@@ -38,7 +38,7 @@ export async function onRequestPost({ request, env }) {
     }
 
     stage = "everypixel_request";
-    const auth = btoa(env.EVERYPixel_CLIENT_ID + ":" + env.EVERYPixel_CLIENT_SECRET);
+    const auth = btoa(env.EVERYPIXEL_CLIENT_ID + ":" + env.EVERYPIXEL_CLIENT_SECRET);
     const upstream = await fetch("https://api.everypixel.com/v1/video_generate", {
       method: "POST",
       headers: {
