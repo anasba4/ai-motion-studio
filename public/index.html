@@ -3,153 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100d20">
-<title>AI MOTION STUDIO</title>
+<meta name="theme-color" content="#10101c">
+<title>AI Motion Studio</title>
 <style>
-:root{color-scheme:dark;--bg:#0b0913;--panel:#171323;--line:#332944;--accent:#b65cff;--muted:#b9aec8;--text:#fff}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#25133a 0,#0b0913 420px);color:var(--text);font-family:system-ui,Arial,sans-serif;min-height:100vh}
-header{text-align:center;padding:26px 15px 22px;border-bottom:1px solid var(--line)}
-h1{font-size:25px;margin:0;letter-spacing:.5px}header p{color:#d3c5e2;margin:8px 0 0;font-size:14px}
-main{max-width:620px;margin:auto;padding:16px 13px 30px}
-.card{background:#171323;border:1px solid var(--line);border-radius:18px;padding:17px;margin:0 0 14px;box-shadow:0 12px 30px #0003}
-h2{font-size:17px;margin:0 0 13px;color:#e2c1ff}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
-.tab{border:1px solid #55416d;background:#211a30;color:#ddd;border-radius:12px;padding:13px 8px;font-weight:700;cursor:pointer}
-.tab.active{background:linear-gradient(110deg,#9c3cdb,#6534b2);border-color:transparent;color:#fff}
-label{display:block;font-size:14px;color:#e8def1;margin:13px 0 7px}
-textarea,select,input[type=file]{width:100%;background:#0e0b17;color:#fff;border:1px solid #4b3b5e;border-radius:11px;padding:12px;font:inherit}
-textarea{min-height:108px;resize:vertical}input[type=file]{padding:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.primary{width:100%;border:0;border-radius:12px;padding:15px;margin-top:17px;background:linear-gradient(105deg,#b54fe9,#7137c1);color:white;font-size:16px;font-weight:800;cursor:pointer}
-button:disabled{opacity:.55;cursor:wait}
-.hint{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 0}
-#status{background:#0e0b17;border:1px solid #3c304b;border-radius:12px;padding:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;color:#e9ddf5}
-.progress{height:6px;background:#30253d;border-radius:20px;overflow:hidden;margin-top:11px}
-.progress span{display:block;height:100%;width:8%;background:linear-gradient(90deg,#9e4bdb,#e0a5ff);transition:width .4s}
-video{display:block;width:100%;max-height:480px;background:#000;border-radius:12px;margin-top:13px}
-.download{display:block;text-align:center;text-decoration:none;background:#23633e;color:#fff;padding:13px;border-radius:11px;margin-top:10px;font-weight:700}
-.hidden{display:none!important}
-footer{text-align:center;color:#847991;font-size:12px;padding:10px 15px 25px}
-@media(max-width:440px){.grid{grid-template-columns:1fr}.card{padding:14px}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(150deg,#21143b,#0d0d18 55%);color:#fff;font-family:system-ui,Arial,sans-serif}
+header{text-align:center;padding:36px 16px 20px}h1{font-size:29px;margin:0}header p{color:#c9bdd8;margin:10px 0}
+main{max-width:600px;margin:auto;padding:14px}.card{background:#191626;border:1px solid #3b3150;border-radius:18px;padding:20px;margin-bottom:15px}
+h2{font-size:19px;margin:0 0 10px;color:#e4c4ff}.desc{color:#c6bbd2;line-height:1.8;font-size:14px}
+a.btn{display:block;text-decoration:none;text-align:center;background:linear-gradient(100deg,#a34be0,#6638bd);color:white;border-radius:12px;padding:15px;margin-top:14px;font-weight:800}
+a.alt{background:#302742;border:1px solid #55456c}
+.tag{display:inline-block;font-size:12px;color:#e8d6ff;border:1px solid #695181;border-radius:30px;padding:4px 9px;margin-top:7px}
+.note{font-size:12px;line-height:1.8;color:#a99db8;margin-top:16px}
+footer{text-align:center;color:#81778e;font-size:12px;padding:10px 15px 25px}
 </style>
 </head>
 <body>
 <header>
 <h1>🎬 AI MOTION STUDIO</h1>
-<p>حوّل فكرتك أو صورتك إلى فيديو</p>
+<p>أنشئ فيديو من وصفك أو حرّك صورتك — بدون مفاتيح API</p>
 </header>
 <main>
 <section class="card">
-<div class="tabs" role="tablist" aria-label="نوع التوليد">
-<button class="tab active" id="textTab" type="button" onclick="showMode('text')">✍️ نص إلى فيديو</button>
-<button class="tab" id="imageTab" type="button" onclick="showMode('image')">🖼️ صورة إلى فيديو</button>
-</div>
-
-<div id="textPanel">
-<label for="prompt">اكتب وصف الفيديو الذي تريده</label>
-<textarea id="prompt" maxlength="1800" placeholder="مثال: فتاة تمشي في شارع ممطر ليلاً، أضواء المدينة تنعكس على الأرض، حركة كاميرا سينمائية ناعمة..."></textarea>
-<label for="style">أسلوب الفيديو</label>
-<select id="style">
-<option value="">اختيار تلقائي</option>
-<option>واقعي سينمائي</option><option>أنمي</option><option>كرتوني ثلاثي الأبعاد</option><option>خيال علمي</option><option>إعلاني فاخر</option>
-</select>
-</div>
-
-<div id="imagePanel" class="hidden">
-<label for="image">اختر صورة من جهازك</label>
-<input id="image" type="file" accept="image/jpeg,image/png,image/webp">
-<p class="hint">الصيغ المدعومة JPG وPNG وWebP — الحد الأقصى 8MB.</p>
-<label for="motion">ما الحركة التي تريدها في الصورة؟</label>
-<textarea id="motion" maxlength="1200" placeholder="مثال: حركة طبيعية وناعمة، التفات بسيط، تحرك الشعر مع الهواء، والكاميرا تقترب ببطء..."></textarea>
-</div>
-
-<div class="grid">
-<div><label for="ratio">مقاس الفيديو</label><select id="ratio"><option value="9:16">عمودي — مناسب للجوال</option><option value="16:9">أفقي — شاشة عريضة</option><option value="1:1">مربع</option></select></div>
-<div><label for="seconds">مدة الفيديو</label><select id="seconds"><option value="5">5 ثوانٍ</option><option value="10">10 ثوانٍ</option></select></div>
-</div>
-<button class="primary" id="generateBtn" type="button" onclick="generate()">🚀 إنشاء الفيديو</button>
-<p class="hint">التجربة المجانية محدودة لمرة واحدة بحسب حصة الخدمة. لن نطلب منك الدفع داخل هذه الصفحة؛ إذا انتهت الحصة قد يتوقف التوليد.</p>
+<h2>🚀 مولّد الفيديو المجاني</h2>
+<span class="tag">بدون تسجيل أو مفتاح API</span>
+<p class="desc">افتح المولّد مباشرة، اختر «نص إلى فيديو» أو «صورة إلى فيديو»، اكتب وصف الحركة ثم اضغط Generate. التوليد يتم في خدمة خارجية مجانية ذات طابور استخدام عام.</p>
+<a class="btn" href="https://www.freevideoai.org/" target="_blank" rel="noopener noreferrer">افتح مولّد الفيديو الآن</a>
 </section>
-
 <section class="card">
-<h2>📽️ حالة الفيديو والنتيجة</h2>
-<div id="status" aria-live="polite">جاهز. اختر طريقة التوليد واكتب الوصف أو ارفع صورة، ثم اضغط «إنشاء الفيديو».</div>
-<div id="progress" class="progress hidden"><span id="progressBar"></span></div>
-<video id="resultVideo" controls playsinline class="hidden"></video>
-<a id="download" class="download hidden" target="_blank" rel="noopener">⬇️ فتح / تنزيل الفيديو</a>
+<h2>🖼️ بديل آخر لتحريك الصور</h2>
+<span class="tag">نص وصورة إلى فيديو</span>
+<p class="desc">إذا كان المولّد الأول مزدحماً، جرّب هذا البديل. اختر نموذج Wan أو LTX ثم ارفع صورتك أو اكتب وصف الفيديو.</p>
+<a class="btn alt" href="https://wan2.video/" target="_blank" rel="noopener noreferrer">افتح المولّد البديل</a>
+</section>
+<section class="card">
+<h2>مهم قبل الاستخدام</h2>
+<p class="desc">هذه الخدمات تعمل على خوادمها، وليست معالجة داخل موقعنا. الاستخدام المجاني يعتمد على توفر الطابور والحصة وقد يتغير. لا ترفع صوراً خاصة أو حساسة، ولا توجد حاجة لإدخال أي مفتاح أو بيانات دفع في AI Motion Studio.</p>
 </section>
 </main>
-<footer>AI MOTION STUDIO</footer>
-<script>
-const $=id=>document.getElementById(id);
-let mode="text",pollTimer=null;
-function showMode(next){
- mode=next;
- $("textPanel").classList.toggle("hidden",mode!=="text");
- $("imagePanel").classList.toggle("hidden",mode!=="image");
- $("textTab").classList.toggle("active",mode==="text");
- $("imageTab").classList.toggle("active",mode==="image");
- $("generateBtn").textContent=mode==="text"?"🚀 إنشاء فيديو من النص":"🎬 تحريك الصورة وإنشاء الفيديو";
-}
-function setStatus(message){$("status").textContent=message}
-function setProgress(value){$("progress").classList.remove("hidden");$("progressBar").style.width=Math.max(5,Math.min(100,value))+"%"}
-function resetResult(){
- clearTimeout(pollTimer);$("resultVideo").pause();$("resultVideo").removeAttribute("src");
- $("resultVideo").classList.add("hidden");$("download").classList.add("hidden");
- $("progress").classList.add("hidden");$("progressBar").style.width="5%";
-}
-async function readJsonResponse(res){
- const raw=await res.text();
- if(!raw.trim())throw new Error("الخادم أعاد رداً فارغاً (HTTP "+res.status+").");
- try{return JSON.parse(raw)}catch{throw new Error("رد الخادم غير مفهوم (HTTP "+res.status+").");}
-}
-function fileToDataURL(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("تعذرت قراءة الصورة."));reader.readAsDataURL(file)})}
-async function generate(){
- const btn=$("generateBtn");btn.disabled=true;resetResult();setStatus("جارٍ تجهيز طلبك وإرساله...");
- try{
-  let prompt="",body={};
-  if(mode==="text"){
-   prompt=$("prompt").value.trim();
-   const style=$("style").value;
-   if(style)prompt+="\nVisual style: "+style+".";
-   body={prompt,mode:"text"};
-  }else{
-   const file=$("image").files[0];
-   if(!file)throw new Error("اختر صورة أولاً.");
-   if(file.size>8*1024*1024)throw new Error("حجم الصورة أكبر من 8MB. اختر صورة أصغر.");
-   if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("استخدم صورة JPG أو PNG أو WebP.");
-   prompt=$("motion").value.trim()||"Animate the image with natural, smooth, cinematic motion while preserving the subject and composition.";
-   body={prompt,mode:"img2video",first_frame:await fileToDataURL(file)};
-  }
-  if(!prompt)throw new Error("اكتب وصف الفيديو أولاً.");
-  body.prompt=prompt;body.seconds=$("seconds").value;body.aspect_ratio=$("ratio").value;
-  const response=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-  const data=await readJsonResponse(response);
-  if(!response.ok)throw new Error(data.error||"تعذر إرسال طلب التوليد.");
-  if(!data.task_id)throw new Error("لم يستلم الموقع رقم المهمة من محرك الفيديو.");
-  setStatus("تم إرسال طلبك بنجاح.\nجارٍ إنشاء الفيديو...");setProgress(8);
-  poll(data.task_id,0);
- }catch(error){setStatus("لم يبدأ التوليد: "+error.message);btn.disabled=false}
-}
-async function poll(taskId,attempt){
- try{
-  const response=await fetch("/api/status?task_id="+encodeURIComponent(taskId));
-  const data=await readJsonResponse(response);
-  if(!response.ok)throw new Error(data.error||"تعذر التحقق من حالة الفيديو.");
-  const state=String(data.status||"processing").toLowerCase();
-  if(state==="completed"&&data.url){
-   $("resultVideo").src=data.url;$("resultVideo").classList.remove("hidden");
-   $("download").href=data.url;$("download").classList.remove("hidden");
-   setProgress(100);setStatus("اكتمل الفيديو بنجاح! شاهد النتيجة بالأسفل.");
-   $("generateBtn").disabled=false;return;
-  }
-  if(state==="failed")throw new Error(data.error||"تعذر إنشاء الفيديو.");
-  if(attempt>=60)throw new Error("استغرق التوليد وقتاً طويلاً. أعد المحاولة لاحقاً إذا لم تظهر النتيجة.");
-  const progress=Math.min(90,10+attempt*1.3);setProgress(progress);
-  setStatus("الفيديو قيد المعالجة...\nقد يستغرق التوليد عدة دقائق. لا تغلق الصفحة.");
-  pollTimer=setTimeout(()=>poll(taskId,attempt+1),7000);
- }catch(error){setStatus("توقفت متابعة التوليد: "+error.message);$("generateBtn").disabled=false}
-}
-</script>
+<footer>AI MOTION STUDIO · واجهة وصول مبسطة</footer>
 </body>
 </html>
