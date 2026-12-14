@@ -1,43 +1,30 @@
-# AI Motion Studio — Cloudflare Pages
+# AI Motion Studio — Everypixel LTX 2.3
 
-مشروع جاهز لواجهة عربية لتوليد الفيديو من النص والصورة عبر Agnes Video 2.5 Flash.
+مشروع واجهة عربية لتحويل النص أو الصورة إلى فيديو عبر Everypixel Labs.
 
 ## ما الذي يتضمنه؟
-- `public/index.html`: واجهة عربية متجاوبة.
-- `functions/api/generate.js`: يرسل طلب توليد الفيديو إلى Agnes.
-- `functions/api/status.js`: يستعلم عن حالة المهمة ويعيد رابط الفيديو.
-- مفتاح API لا يظهر في HTML؛ يُحفظ في Cloudflare كـ Secret.
+- `public/index.html`: واجهة عربية متجاوبة للهاتف.
+- `functions/api/generate.js`: إرسال طلب توليد إلى Everypixel Video Generate API.
+- `functions/api/status.js`: متابعة حالة المهمة وإرجاع رابط الفيديو.
+- `worker.js`: توجيه المسارات إلى وظائف API.
 
-## النشر المقترح من الهاتف
+## إعداد مفاتيح الخدمة
+بعد إنشاء حساب Everypixel وتفعيل التجربة المجانية لنموذج LTX 2.3، أنشئ/استخدم بيانات API Keys ثم أضف في Cloudflare Worker ضمن Runtime Secrets:
+- Name: `EVERYPIXEL_CLIENT_ID`
+- Name: `EVERYPIXEL_CLIENT_SECRET`
 
-1. أنشئ مستودعاً جديداً في GitHub باسم `ai-motion-studio`.
-2. فك ضغط ملف ZIP على جهازك إن أمكن، ثم ارفع **محتويات المجلد** إلى المستودع مع الحفاظ على المجلدين `public` و`functions`.
-   - لا ترفع ملف ZIP نفسه فقط؛ يجب أن تظهر `public/` و`functions/` في جذر المستودع.
-3. في Cloudflare Dashboard افتح Workers & Pages ثم Create application ثم Pages ثم Connect to Git.
-4. اربط مستودع GitHub الذي أنشأته.
-5. إعدادات البناء:
-   - Framework preset: None
-   - Build command: اتركه فارغاً
-   - Build output directory: `public`
-   - Root directory: `/`
-6. انشر المشروع.
-7. افتح مشروع Pages ثم Settings > Variables and Secrets (أو Environment variables).
-8. أضف متغيراً من نوع Secret:
-   - Name: `AGNES_API_KEY`
-   - Value: الصق مفتاح Agnes الجديد
-   احفظه في Production، وأضفه إلى Preview فقط إن احتجت المعاينة.
-9. أعد النشر (Redeploy) إذا طلب Cloudflare ذلك.
-10. افتح رابط Pages وجرب وصفاً قصيراً أولاً.
+ضع قيمة Client ID في الأول وClient Secret في الثاني. لا ترسل هذه القيم في المحادثة ولا تضعها في GitHub أو HTML.
 
-## ملاحظات مهمة
-- لا تضع مفتاح Agnes في `public/index.html` أو في GitHub.
-- المفتاح الذي سبق مشاركته في محادثة يجب إلغاؤه. استخدم مفتاحاً جديداً فقط.
-- النموذج المستخدم `agnes-video-2.5-flash` ويعمل على 720P، ومدة 4–12 ثانية بحسب مرجع Agnes. الواجهة تعرض 5 و8 و10 و12 ثانية.
-- توليد الفيديو غير متزامن: يُنشأ الطلب أولاً ثم تستعلم الواجهة عن `video_id` حتى يكتمل.
-- حصة Agnes المجانية وتوفر النموذج قد يتغيران؛ قد تواجه حدوداً أو ازدحاماً أو حاجة إلى رصيد/اشتراك. هذا المشروع لا يضمن توليداً مجانياً غير محدود.
-- رفع الصور في هذه النسخة محدود إلى 8MB.
-- لا توجد مفاتيح API مضمنة في المشروع.
+## حدود التجربة
+تعلن Everypixel عن 10 ثوانٍ مجانية لمرة واحدة لتجربة نماذج LTX 2.3 وMiniMax H3 وH3 Turbo، دون بطاقة بنكية. يجب تفعيل تجربة نموذج LTX 2.3 من لوحة الحساب. الحصة لا تتجدد، وبعد نفادها قد تصبح الطلبات مدفوعة. إذا كنت تريد عدم الدفع إطلاقاً، لا تضف رصيداً ولا تفعّل الدفع التلقائي؛ عند نفاد الرصيد/الحصة قد ترفض الخدمة الطلب.
 
-## مرجع API
-مرجع Agnes API:
-https://github.com/1038lab/Agnes-AI/blob/main/references/api.md
+## إعدادات التوليد
+- النموذج: `ltx23`
+- Text-to-Video وImage-to-Video.
+- مدة 5 أو 10 ثوانٍ.
+- دقة 720p.
+- نسبة الأبعاد: 9:16 أو 16:9 أو 1:1.
+
+## مرجع الخدمة
+- وثائق API: https://labs.everypixel.com/docs
+- صفحة تجربة الفيديو: https://labs.everypixel.com/video-generate
